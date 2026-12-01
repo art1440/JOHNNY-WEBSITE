@@ -7,6 +7,42 @@
   const onScroll = () => header && header.classList.toggle('scrolled', scrollY > 10);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  /* ---------- Legal pages: business details, contents scroll-spy ---------- */
+  const BIZ = (window.VERION_CONFIG || {}).BUSINESS || {};
+  document.querySelectorAll('[data-biz]').forEach(el => {
+    const v = (BIZ[el.dataset.biz] || '').trim();
+    if (v) {
+      el.textContent = v;
+      if (el.dataset.biz === 'EMAIL' && el.tagName === 'A') el.href = 'mailto:' + v;
+      if (el.dataset.biz === 'PHONE' && el.tagName === 'A') el.href = 'tel:' + v.replace(/[^\d+]/g, '');
+    } else if (el.closest('[data-biz-line]')) el.closest('[data-biz-line]').remove();
+  });
+  document.querySelectorAll('[data-biz-or]').forEach(el => {          // "X" if set, else the fallback text
+    const v = (BIZ[el.dataset.bizOr] || '').trim(); if (v) el.textContent = el.dataset.pre ? el.dataset.pre + v : v;
+  });
+  const toc = document.querySelector('.toc');
+  if (toc) {
+    const links = [...toc.querySelectorAll('a')], secs = links.map(a => document.querySelector(a.hash));
+    const pill = toc.querySelector('.toc-pill'), prog = document.querySelector('.read-bar i');
+    let cur = -1;
+    const spy = () => {
+      const y = innerHeight * .3;
+      let k = 0; secs.forEach((s, j) => { if (s && s.getBoundingClientRect().top < y) k = j; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = secs.length - 1;
+      if (prog) prog.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`;
+      if (k === cur) return; cur = k;
+      links.forEach((a, j) => a.classList.toggle('on', j === k));
+      if (pill) { const a = links[k]; pill.style.transform = `translateY(${a.offsetTop}px)`; pill.style.height = a.offsetHeight + 'px'; }
+    };
+    addEventListener('scroll', spy, { passive: true }); addEventListener('resize', () => { cur = -1; spy(); }); spy();
+    requestAnimationFrame(() => toc.classList.add('ready'));
+  }
+  const reveal = document.querySelectorAll('.doc section, .gist li');
+  if (reveal.length && !reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    reveal.forEach(el => { el.classList.add('rv'); io.observe(el); });
+  }
+
   /* ---------- Qualifying form ---------- */
   const form = document.getElementById('quote');
   if (!form) return;
@@ -111,6 +147,9 @@
       source: CFG.LEAD_SOURCE, tags: ['website-lead', `savings:${d.savings}`, `priority:${d.priority}`],
       page: location.href, referrer: document.referrer || '',
       submitted_at: new Date().toISOString(),
+      // proof of contact consent: the exact words they saw next to the button, and when
+      consent: 'yes', consent_text: (document.getElementById('consent') || {}).textContent || '',
+      consent_at: new Date().toISOString(), user_agent: navigator.userAgent,
     };
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'].forEach(k => { if (q.get(k)) lead[k] = q.get(k); });
     return lead;

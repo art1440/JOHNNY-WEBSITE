@@ -20,10 +20,12 @@ const COLS = ['id', 'submitted_at', 'full_name', 'first_name', 'last_name', 'pho
   'call_at', 'call_local', 'call_timezone',    // older leads: exact call time picked on the form
   'priority',                                  // IUL form: 1–10, how important a secure financial future is
   'call_window',                               // best time to call: morning / afternoon / evening
-  'state'];                                    // two-letter US state code
+  'state',                                     // two-letter US state code
+  'consent', 'consent_at', 'consent_text', 'user_agent']; // proof they agreed to be called/texted (TCPA)
 const FROM_FORM = ['full_name', 'first_name', 'last_name', 'phone', 'email', 'protecting', 'age_range',
   'coverage_amount', 'tobacco', 'source', 'page', 'referrer', 'utm_source', 'utm_medium', 'utm_campaign', 'gclid', 'fbclid',
-  'call_at', 'call_local', 'call_timezone', 'priority', 'call_window', 'state'];
+  'call_at', 'call_local', 'call_timezone', 'priority', 'call_window', 'state',
+  'consent', 'consent_at', 'consent_text', 'user_agent'];
 const STAGES = ['new', 'contacted', 'booked', 'lost'];
 
 function setup() {
@@ -73,6 +75,7 @@ function addLead_(p) {
     if (c === 'status') return 'new';
     if (c === 'submitted_at') return clean_(p.submitted_at || now, 40);
     if (c === 'updated_at') return now;
+    if (c === 'consent_text') return clean_(p[c], 2000);
     return FROM_FORM.indexOf(c) > -1 ? clean_(p[c]) : '';
   }));
   return { ok: true, id: id, alert: p };

@@ -25,6 +25,19 @@ window.VERION_CONFIG = {
      the real CRM webhook is connected. */
   CRM_DEMO: false,
 
+  /* Your business details, shown on the Privacy Policy and Terms pages
+     (privacy.html, terms.html). Fill these in before running ads:
+     a privacy policy needs a real way to reach you. Any line left empty is
+     simply hidden on those pages. */
+  BUSINESS: {
+    LEGAL_NAME: "",      // registered company name, e.g. "Verion Life LLC"
+    EMAIL: "",           // where people ask about / delete their data
+    PHONE: "",           // e.g. "(555) 123-4567"
+    ADDRESS: "",         // mailing address
+    LICENSE: "",         // agency license / NPN, e.g. "NPN 12345678"
+    LAW_STATE: "",       // state whose laws govern the Terms, e.g. "Florida"
+  },
+
   /* Tag added to every lead so you can filter/automate on it in the CRM. */
   LEAD_SOURCE: "Verion Life website",
 };

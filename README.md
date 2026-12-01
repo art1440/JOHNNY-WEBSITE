@@ -68,6 +68,20 @@ destroyed: paste a row back into *Leads* to restore it. Needs the current `Code.
 If you change `Code.gs` later, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
 Keep the `id` column in the sheet; you can add, hide or reorder other columns freely.
 
+## Privacy Policy, Terms and contact consent
+
+- `privacy.html` and `terms.html` (linked in every footer and from the form's last step).
+- **Fill in `BUSINESS` in `config.js`** (legal name, email, phone, address, license/NPN, state). Empty lines are hidden,
+  but a privacy policy needs at least one real way to reach you (email is best).
+- The form's last step shows a short consent line under *Enviar* (calls/texts, STOP to opt out, not required to buy).
+  Each lead carries `consent`, `consent_at`, `consent_text` (the exact words shown) and `user_agent`, sent to the CRM
+  webhook and saved in the Sheet (new columns are added automatically after you redeploy `Code.gs`). Keep these: they
+  are your proof of permission if anyone ever disputes a call or text.
+- No cookie banner: the site sets no tracking/analytics cookies. If you add a Meta pixel, Google Analytics or similar,
+  update the policy's *Cookies* section first.
+- These pages are a solid plain-language starting point, not legal advice. Have an insurance-licensed attorney or your
+  compliance/IMO contact read them once, especially before running paid ads.
+
 ## Photos
 See `images/README.md`. Drop files with the listed names and they appear automatically.
 Testimonials marked "Sample — replace" are placeholders. Publish only real, permissioned reviews.
