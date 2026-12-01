@@ -8,7 +8,7 @@ window.VERION_CONFIG = {
        GoHighLevel:  Automation → Workflow → Trigger "Inbound Webhook"
        HubSpot / others: a Zapier or Make "Catch Hook" URL
      Leave empty to test: leads are only printed to the browser console. */
-  LEAD_WEBHOOK_URL: "",
+  LEAD_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/GjrhCrdZRpjavHfDRYM3/webhook-trigger/37d27f70-692b-4961-bfb9-14472444670e",
 
   /* Your lead database: the Google Sheet web app URL (ends in /exec).
      Setup: README.md → "Leads on the dashboard". When set, every quote from
