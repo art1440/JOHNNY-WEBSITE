@@ -10,6 +10,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1550510480298084');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1550510480298084&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <div class="read-bar" aria-hidden="true"><i></i></div>
@@ -36,10 +53,10 @@
     </div>
 
     <ul class="gist" aria-label="Resumen">
-      <li class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9.8 4.6-1.4 8-4.8 8-9.8V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><b>Nunca vendemos sus datos</b><span>Ni los alquilamos ni los compartimos para publicidad.</span></li>
+      <li class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9.8 4.6-1.4 8-4.8 8-9.8V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><b>Nunca vendemos sus datos</b><span>Ni los alquilamos. El píxel de Meta nos ayuda a medir anuncios, no a vender su información.</span></li>
       <li class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>Solo le contactamos por su cotización</b><span>Usted nos dio permiso al tocar «Enviar».</span></li>
       <li class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M4 12l5-5M4 12l5 5"/></svg><b>Puede darse de baja cuando quiera</b><span>Responda STOP a un texto o pídanoslo por correo.</span></li>
-      <li class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><b>Sin cookies de rastreo</b><span>No usamos analíticas ni píxeles publicitarios.</span></li>
+      <li class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><b>Medimos nuestros anuncios</b><span>Usamos el píxel de Meta para saber qué anuncios generan cotizaciones.</span></li>
     </ul>
 
     <div class="legal-grid">
@@ -80,6 +97,7 @@
           <ul>
             <li>La fecha y hora del envío, la página desde la que lo envió y el sitio que le trajo aquí.</li>
             <li>Si llegó desde un anuncio, los datos de campaña que vienen en el enlace (por ejemplo <code>utm_source</code>, <code>gclid</code> o <code>fbclid</code>).</li>
+            <li>Las cookies del píxel de Meta (<code>_fbp</code> y, si llegó desde un anuncio de Facebook o Instagram, <code>_fbc</code>) y un identificador del evento, para medir esos anuncios.</li>
             <li>El tipo de navegador y dispositivo, y el texto exacto del aviso de consentimiento que vio, para poder demostrar que nos dio permiso para contactarle.</li>
           </ul>
           <p>No pedimos ni guardamos su número de Seguro Social, información bancaria ni historial médico en este sitio. Si más adelante solicita una póliza, la aseguradora le pedirá esa información directamente en su propia solicitud.</p>
@@ -98,8 +116,9 @@
 
         <section id="compartir">
           <h2><span class="n">04</span>Con quién la compartimos</h2>
-          <p><strong>No vendemos su información personal</strong>, ni la compartimos con terceros para que le hagan publicidad. Solo la compartimos con:</p>
+          <p><strong>No vendemos su información personal</strong>. Para medir y mejorar nuestros anuncios, el píxel de Meta en este sitio comparte ciertos datos de uso y del envío del formulario con Meta Platforms. Además la compartimos con:</p>
           <ul>
+            <li><strong>Meta Platforms</strong> (Facebook e Instagram): el píxel envía a Meta eventos como la visita a la página, el inicio del cuestionario y el envío de una solicitud de cotización, junto con identificadores del navegador (cookies <code>_fbp</code> y <code>_fbc</code>) y, si aplica, datos de la campaña. Meta puede usar esta información para mostrarle anuncios nuestros y medir resultados, según su propia <a href="https://www.facebook.com/privacy/policy" rel="noopener" target="_blank">política de privacidad</a>. Puede limitar esta publicidad en <a href="https://www.facebook.com/settings?tab=ads" rel="noopener" target="_blank">la configuración de anuncios de Meta</a> o pidiéndonoslo (vea <a href="#contacto">Contacto</a>).</li>
             <li><strong>Proveedores que nos ayudan a trabajar</strong>: nuestro sistema de gestión de clientes y mensajería (GoHighLevel / LeadConnector) y Google (Google Sheets, correo y las fuentes tipográficas del sitio). Solo pueden usarla para darnos ese servicio.</li>
             <li><strong>Aseguradoras</strong>, únicamente cuando usted decide solicitar una cotización formal o una póliza con ellas.</li>
             <li><strong>Autoridades</strong>, cuando la ley, un regulador de seguros o una orden judicial lo exijan, o para proteger nuestros derechos.</li>
@@ -122,9 +141,9 @@
 
         <section id="cookies">
           <h2><span class="n">06</span>Cookies y rastreo</h2>
-          <p>Este sitio <strong>no usa cookies de publicidad ni de analíticas</strong>, ni píxeles de redes sociales. Por eso no le mostramos un aviso de cookies.</p>
-          <p>Las fuentes tipográficas se cargan desde Google Fonts, lo que hace que su navegador comparta su dirección IP con Google para descargarlas. Si usa el calendario para agendar una llamada, ese calendario lo provee un tercero con su propia política de privacidad.</p>
-          <p>Si en el futuro añadimos herramientas de medición o publicidad, actualizaremos esta política y, cuando la ley lo pida, le pediremos permiso primero.</p>
+          <p>Usamos el <strong>píxel de Meta</strong> (Facebook e Instagram) para medir nuestros anuncios y saber qué campañas generan solicitudes de cotización. Ese píxel coloca cookies de Meta (<code>_fbp</code> y, si llegó desde un anuncio, <code>_fbc</code>) en su navegador y envía a Meta estos eventos: visita a la página (<code>PageView</code>), inicio del cuestionario (<code>ViewContent</code>) y envío del formulario (<code>Lead</code>).</p>
+          <p>No usamos otras herramientas de analítica en este sitio. Las fuentes tipográficas se cargan desde Google Fonts, lo que hace que su navegador comparta su dirección IP con Google para descargarlas. Si usa el calendario para agendar una llamada, ese calendario lo provee un tercero con su propia política de privacidad.</p>
+          <p>Puede limitar los anuncios personalizados de Meta en <a href="https://www.facebook.com/settings?tab=ads" rel="noopener" target="_blank">su configuración de anuncios</a> o en las preferencias de su navegador. Si la ley de su estado exige un aviso o un permiso previo para este tipo de cookies, lo implementaremos.</p>
         </section>
 
         <section id="conservacion">
@@ -146,7 +165,7 @@
             <li>Borrarla, salvo lo que la ley nos obligue a conservar.</li>
             <li>Que dejemos de contactarle.</li>
           </ul>
-          <p>Si vive en un estado con leyes de privacidad propias (como California, Colorado, Connecticut, Texas, Virginia u otros), tiene además los derechos que esas leyes le dan, y no le trataremos distinto por ejercerlos. Como no vendemos ni compartimos su información para publicidad, no hay nada de lo que deba «excluirse», y respetamos las señales de privacidad de su navegador (como Global Privacy Control).</p>
+          <p>Si vive en un estado con leyes de privacidad propias (como California, Colorado, Connecticut, Texas, Virginia u otros), tiene además los derechos que esas leyes le dan, y no le trataremos distinto por ejercerlos. No vendemos su información, pero el píxel de Meta puede considerarse una «compartición» con fines publicitarios en algunos estados. Puede limitar esa publicidad en la configuración de anuncios de Meta o pidiéndonoslo (vea <a href="#contacto">Contacto</a>). Esta versión del sitio no desactiva el píxel automáticamente ante señales como Global Privacy Control.</p>
           <p>Para cualquier solicitud, escríbanos (vea <a href="#contacto">Contacto</a>). Responderemos en un plazo máximo de 45 días y es posible que necesitemos confirmar su identidad.</p>
         </section>
 

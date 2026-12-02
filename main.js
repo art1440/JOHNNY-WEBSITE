@@ -54,6 +54,17 @@
   const countEl = document.getElementById('count');
   const TOTAL = 7;
   let i = 0;
+  let quizStarted = false;
+
+  function getCookie(name) {
+    const m = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/[.*+?^$()|[\]\\]/g, '\\$&') + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  function trackQuizStart() {
+    if (quizStarted) return;
+    quizStarted = true;
+    if (typeof fbq === 'function') fbq('track', 'ViewContent', { content_name: 'IUL Quiz', content_category: 'quiz' });
+  }
 
   const valid = () => {
     const s = steps[i];
@@ -80,7 +91,7 @@
       if (!valid()) return;
     } else if (e.target.type !== 'radio') return;
     next.disabled = false;
-    setTimeout(() => { if (i < TOTAL - 1) { i++; render(); } }, 380);
+    setTimeout(() => { if (i < TOTAL - 1) { trackQuizStart(); i++; render(); } }, 380);
   });
   /* ---------- 1–10 importance meter ---------- */
   const prio = document.getElementById('priority');
@@ -114,7 +125,7 @@
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (i < TOTAL - 1) { if (valid()) { i++; render(); } return; }
+    if (i < TOTAL - 1) { if (valid()) { trackQuizStart(); i++; render(); } return; }
     let ok = true;
     steps[i].querySelectorAll('input').forEach(f => {
       const good = f.value.trim() && (f.type !== 'email' || /\S+@\S+\.\S+/.test(f.value)) && (f.type !== 'tel' || f.value.replace(/\D/g, '').length >= 10);
@@ -130,6 +141,7 @@
   const fine = document.getElementById('fine');
   let sending = false;
   let leadId = '';   // one id per submission, so a retry never creates a duplicate row
+  let leadPixelSent = false;  // fire the Meta Lead event only once per lead
 
   const CALL_WINDOWS = { morning: 'Mañana (9 am – 12 pm)', afternoon: 'Tarde (12 pm – 5 pm)', evening: 'Noche (5 pm – 8 pm)' };
   function buildLead() {
@@ -152,6 +164,15 @@
       consent_at: new Date().toISOString(), user_agent: navigator.userAgent,
     };
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'].forEach(k => { if (q.get(k)) lead[k] = q.get(k); });
+    const fbp = getCookie('_fbp');
+    let fbc = getCookie('_fbc');
+    if (!fbc && lead.fbclid) fbc = 'fb.1.' + Date.now() + '.' + lead.fbclid;
+    if (!lead.fbclid && fbc) {
+      const parts = fbc.split('.');
+      if (parts.length >= 4) lead.fbclid = parts.slice(3).join('.');
+    }
+    if (fbc) lead._fbc = fbc;
+    if (fbp) lead._fbp = fbp;
     return lead;
   }
 
@@ -172,6 +193,13 @@
     try {
       leadId = leadId || 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       lead.id = leadId;
+      lead.meta_event_id = lead.meta_event_id || leadId;
+      // Fire Lead before the no-cors POSTs so a webhook failure still counts the conversion.
+      // Same event_id is sent to GHL as meta_event_id for a future Conversions API dedup.
+      if (!leadPixelSent && typeof fbq === 'function') {
+        fbq('track', 'Lead', { content_name: 'IUL Quiz', currency: 'USD', value: 0 }, { eventID: lead.meta_event_id });
+        leadPixelSent = true;
+      }
       // dashboard database (Google Sheet) and/or an outside CRM webhook
       const sends = [CFG.DASHBOARD_API_URL, CFG.LEAD_WEBHOOK_URL].filter(Boolean).map(u => post(u, lead));
       if (!sends.length) console.warn('[Verion Life] No DASHBOARD_API_URL or LEAD_WEBHOOK_URL set in config.js. Lead not sent:', lead);
